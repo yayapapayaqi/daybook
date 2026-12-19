@@ -98,4 +98,6 @@ Searching for songs and pasting links work without this.
 
 Run `npm test` for the tests. `npm run dev` starts a live version at http://127.0.0.1:5173 (macOS and Linux); Google sign-in only works with `npm start`.
 
-Fonts are bundled from Fontsource under the SIL Open Font License. See `src/fonts/LICENSES.txt`.
+## Licence
+
+The code is under the [MIT License](LICENSE). The bundled fonts come from Fontsource and are under the SIL Open Font License; see `src/fonts/LICENSES.txt`.
