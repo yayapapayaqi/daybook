@@ -6,14 +6,18 @@ export type Theme = (typeof THEMES)[number]
 
 export type Period = 'week' | 'month' | 'year'
 
+/** A place on the feelings pad: x runs unpleasant (0) to pleasant (4), y runs calm (0) to energised (4). */
+export interface Feel { x: number; y: number; word: string }
+
 export interface DataByKind {
   note: { text: string }
-  mood: Partial<Record<Emotion, number>>
-  song: { title: string; artist: string; art?: string; url?: string; source: string }
+  mood: Partial<Record<Emotion, number>> & { feel?: Feel }
+  /** tint is a colour taken from the album art, so a day can be drawn without loading the picture. */
+  song: { title: string; artist: string; art?: string; url?: string; source: string; tint?: string }
   todo: { text: string; done: boolean; at: number }
   event: { title: string; start: string | null; end: string | null }
   goal: { title: string; period: Period; periodKey: string; progress: number; track: boolean; done: boolean; at: number }
-  settings: { theme: Theme; accent: string | null; font: string | null; reminderTime: string }
+  settings: { theme: Theme; accent: string | null; font: string | null; reminderTime: string; classic?: boolean }
 }
 export type Kind = keyof DataByKind
 export const KINDS: Kind[] = ['note', 'mood', 'song', 'todo', 'event', 'goal', 'settings']

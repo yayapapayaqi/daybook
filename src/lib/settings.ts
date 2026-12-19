@@ -4,10 +4,10 @@ import { onAccent } from './color.ts'
 import { db, putRec } from './db.ts'
 
 export type Settings = DataByKind['settings']
-export const DEFAULTS: Settings = { theme: 'modern', accent: null, font: null, reminderTime: '21:00' }
+export const DEFAULTS: Settings = { theme: 'modern', accent: null, font: null, reminderTime: '21:00', classic: false }
 
 export const THEME_NAMES: Record<Theme, string> = {
-  modern: 'Modern minimalist', aesthetic: 'Aesthetic', pastel: 'Pastel', noir: 'Noir et blanc',
+  modern: 'Daybook', aesthetic: 'Aesthetic', pastel: 'Pastel', noir: 'Noir et blanc',
   pixel: 'Pixel', vintage: 'Vintage', futuristic: 'Futuristic',
 }
 export const FONTS: Record<string, { name: string; css: string }> = {

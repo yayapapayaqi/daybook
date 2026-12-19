@@ -1,12 +1,21 @@
 /* Each theme is a set of values. Anything a theme needs beyond values sits at the end of its block. */
+/* Daybook's own look: warm paper and ink, with each day's colour coming from its song. */
 [data-theme] {
-  --bg: #f3f5f4; --surface: #ffffff; --ink: #16201c; --muted: #5a6761; --line: #dbe1de;
-  --accent: #1f6b57; --on-accent: #ffffff;
+  --bg: #f4eee4; --surface: #fffcf6; --ink: #1d1914; --muted: #6c6257; --line: #e3d9ca;
+  --accent: #b4442a; --on-accent: #ffffff;
   --paint: var(--bg);
-  --radius: 14px; --radius-s: 8px; --edge: 1px solid transparent; --shadow: none;
-  --font-display: Hanken, system-ui, sans-serif; --font-body: Hanken, system-ui, sans-serif; --font-write: Hanken, system-ui, sans-serif;
-  --display-weight: 600; --display-size: 2.25rem; --track: -0.025em; --write-size: 1.1875rem; --size: 16px; --writing-lines: none;
+  --radius: 18px; --radius-s: 10px; --edge: 1px solid var(--line); --shadow: 0 1px 0 #fff8 inset, 0 12px 32px -24px #3a2a1a55;
+  --font-display: Fraunces, Georgia, serif; --font-body: Hanken, system-ui, sans-serif; --font-write: Newsreader, Georgia, serif;
+  --display-weight: 560; --display-size: 2.75rem; --track: -0.02em; --write-size: 1.25rem; --size: 16px; --writing-lines: none;
+  --sleeve-shadow: 0 30px 60px -30px #2a1d1088, 0 8px 18px -10px #2a1d1044;
   background: var(--paint); color: var(--ink); font-family: var(--font-body); color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme='modern'] {
+    --bg: #15120f; --surface: #1f1b17; --ink: #f2ebe0; --muted: #a59a8c; --line: #342d26;
+    --accent: #e0714f; --on-accent: #1a0f0a; --shadow: none; --sleeve-shadow: 0 30px 60px -30px #000c;
+    color-scheme: dark;
+  }
 }
 [data-theme='aesthetic'] {
   --bg: #efe6ea; --surface: #fbf7f8; --ink: #3a2c36; --muted: #755f6c; --line: #decdd5;

@@ -10,12 +10,13 @@ export function Settings({ settings }: { settings: S }) {
   return (
     <div className="settings">
       <h1>Settings</h1>
-      <Look settings={settings} />
       <Reminder settings={settings} />
       <Account />
+      <Look settings={settings} />
       <Music />
+      <Classic settings={settings} />
       <section>
-        <h2>Install Daybook</h2>
+        <h2>Put Daybook on your home screen</h2>
         <p>On a phone, open your browser's share or menu button and choose “Add to Home Screen”. On a computer, use the install button in the address bar of Chrome or Edge, or “Add to Dock” in Safari's File menu.</p>
       </section>
     </div>
@@ -36,7 +37,8 @@ function Look({ settings }: { settings: S }) {
   }, [accent, settings.accent])
   return (
     <section>
-      <h2>Theme</h2>
+      <h2>Look</h2>
+      <p className="hint">Daybook's own look takes its colours from each day's song. The others are here if you'd like a change.</p>
       <div className="themes">
         {THEMES.map((t) => (
           <button key={t} className="theme-card" data-theme={t} aria-pressed={settings.theme === t}
@@ -62,6 +64,16 @@ function Look({ settings }: { settings: S }) {
   )
 }
 
+function Classic({ settings }: { settings: S }) {
+  return (
+    <section>
+      <h2>Plans and goals</h2>
+      <p>Daybook is built around one song, one feeling and one line. If you also want a to-do list, a schedule, detailed feelings and goals, you can turn them on. Anything you added before is still kept, and is in your download either way.</p>
+      <label className="switch"><input type="checkbox" role="switch" checked={!!settings.classic} onChange={(e) => void saveSettings({ classic: e.target.checked })} />Show to-dos, schedule and goals</label>
+    </section>
+  )
+}
+
 function Reminder({ settings }: { settings: S }) {
   const { mode } = reminders.use()
   const [busy, setBusy] = useState(false)
@@ -73,7 +85,8 @@ function Reminder({ settings }: { settings: S }) {
   }
   return (
     <section>
-      <h2>Daily reminder</h2>
+      <h2>Nightly reminder</h2>
+      <p className="hint">People who keep a journal going usually tie it to a time. Pick when your day winds down.</p>
       <div className="row wrap">
         <label className="switch"><input type="checkbox" role="switch" checked={mode !== 'off'} disabled={busy} onChange={(e) => void toggle(e.target.checked)} />Remind me on this device</label>
         <label className="field">Every day at
@@ -156,7 +169,7 @@ function Music() {
       <h2>Music</h2>
       {connected ? <><p>Spotify is connected. Your recently played songs appear when you choose a song of the day.</p><button className="btn quiet" onClick={disconnectSpotify}>Disconnect Spotify</button></>
         : id ? <><p>Connect Spotify to pick from songs you've recently played.</p><button className="btn" onClick={() => void connectSpotify(id)}>Connect Spotify</button></>
-        : <p>You can search for any song, or paste a link from Spotify, Apple Music or YouTube. Connecting a Spotify account hasn't been set up on this server yet.</p>}
+        : <p>Search for any song, or paste a link from Spotify, Apple Music or YouTube. Songs you've picked before are offered first.</p>}
       {error && <p className="error" role="alert">{error}</p>}
     </section>
   )

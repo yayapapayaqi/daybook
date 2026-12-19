@@ -1,10 +1,15 @@
 # Daybook
 
-A journal for the end of the day: a writing space beside your to-dos, mood and song, with a calendar, goals, seven themes, a daily reminder and a year in review.
+**Your year, one song at a time.** Each night, keep one song, one feeling and one line. It takes about a minute. Your days fill a mosaic in the colours of their songs, and every week, month and year turns into a recap you can share.
 
-It runs in the browser, works offline and can be installed like an app. Journals are saved on the device. If you set up Google sign-in, each person's journal also syncs through a hidden folder in their own Google Drive. The server never stores journals.
+- **Tonight:** a three-step check-in. Search a song or paste a link, tap how the day felt on a five-by-five feelings pad, and write a line (or open a full page if there's more to say).
+- **The sleeve:** each day is drawn as a record sleeve, coloured by its album art.
+- **Mosaic:** every day as a square, by month or by year.
+- **Recaps:** weekly, monthly and yearly, with a share card made for your phone.
+- **Private by design:** journals are saved on the device and, if you sign in, in a hidden folder in your own Google Drive. The server never stores journals.
+- **Plans and goals:** to-dos, a schedule, detailed feelings and goals are still there for anyone who turns them on in Settings.
 
-This is an early prototype. No keys or accounts come with it: to use Google sign-in or Spotify, you register your own copy.
+It runs in the browser, works offline and can be installed like an app. This is an early prototype. No keys or accounts come with it: to use Google sign-in or Spotify, you register your own copy.
 
 ## Run it on your computer
 
