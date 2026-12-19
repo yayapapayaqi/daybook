@@ -1,0 +1,49 @@
+/* Each theme is a set of values. Anything a theme needs beyond values sits at the end of its block. */
+[data-theme] {
+  --bg: #f3f5f4; --surface: #ffffff; --ink: #16201c; --muted: #5a6761; --line: #dbe1de;
+  --accent: #1f6b57; --on-accent: #ffffff;
+  --paint: var(--bg);
+  --radius: 14px; --radius-s: 8px; --edge: 1px solid transparent; --shadow: none;
+  --font-display: Hanken, system-ui, sans-serif; --font-body: Hanken, system-ui, sans-serif; --font-write: Hanken, system-ui, sans-serif;
+  --display-weight: 600; --display-size: 2.25rem; --track: -0.025em; --write-size: 1.1875rem; --size: 16px; --writing-lines: none;
+  background: var(--paint); color: var(--ink); font-family: var(--font-body); color-scheme: light;
+}
+[data-theme='aesthetic'] {
+  --bg: #efe6ea; --surface: #fbf7f8; --ink: #3a2c36; --muted: #755f6c; --line: #decdd5;
+  --accent: #9a5873; --paint: linear-gradient(160deg, #f3e3e4, #e8e1ee 55%, #dfe7e2) fixed;
+  --radius: 26px; --radius-s: 14px; --shadow: 0 18px 50px -28px #6b3f5899;
+  --font-display: Cormorant, Georgia, serif; --font-write: Newsreader, Georgia, serif; --display-size: 3rem; --display-weight: 500; --track: -0.01em; --write-size: 1.25rem;
+}
+[data-theme='pastel'] {
+  --bg: #e6f1fb; --surface: #ffffff; --ink: #2f3554; --muted: #626a8e; --line: #d5def0;
+  --accent: #ffb3c7; --on-accent: #2f3554;
+  --radius: 24px; --radius-s: 14px; --edge: 2px solid #d9e4f5;
+  --font-display: Nunito, system-ui, sans-serif; --font-body: Nunito, system-ui, sans-serif; --font-write: Nunito, system-ui, sans-serif; --display-weight: 800;
+}
+[data-theme='noir'] {
+  --bg: #ffffff; --surface: #ffffff; --ink: #000000; --muted: #555555; --line: #000000;
+  --accent: #000000; --radius: 0; --radius-s: 0; --edge: 1px solid #000;
+  --font-display: Bodoni, 'Bodoni 72', Didot, serif; --font-write: Newsreader, Georgia, serif; --display-size: 3.25rem; --display-weight: 500; --track: -0.03em; --write-size: 1.25rem;
+}
+[data-theme='pixel'] {
+  --bg: #9ad1e8; --surface: #fff8e1; --ink: #26204a; --muted: #5b5480; --line: #26204a;
+  --accent: #d6336c; --radius: 0; --radius-s: 0; --edge: 3px solid #26204a; --shadow: 5px 5px 0 #26204a;
+  --font-display: Pixelify, monospace; --font-body: VT323, monospace; --font-write: VT323, monospace; --size: 20px; --display-size: 2.1rem; --track: 0; --write-size: 1.25rem;
+}
+[data-theme='vintage'] {
+  --bg: #d9c7a3; --surface: #f4ead2; --ink: #35261a; --muted: #6b543d; --line: #c4ae86;
+  --accent: #8a2f22; --radius: 3px; --radius-s: 2px; --edge: 1px solid #bfa77c; --shadow: 0 2px 10px #4a321b33;
+  --font-display: Fell, Georgia, serif; --font-body: CourierPrime, 'Courier New', monospace; --font-write: CourierPrime, 'Courier New', monospace; --display-weight: 400; --display-size: 2.6rem; --track: 0; --size: 15px; --write-size: 1.1rem;
+  --writing-lines: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #cdb98f 0 2rem);
+}
+[data-theme='futuristic'] {
+  --bg: #080c18; --surface: #10172a; --ink: #e6eeff; --muted: #93a3c7; --line: #283557;
+  --accent: #5ef2c8; --on-accent: #04130f; --paint: radial-gradient(90rem 50rem at 85% -10%, #1b2a5c, transparent 60%) #080c18;
+  --radius: 4px; --radius-s: 3px; --edge: 1px solid #2c3b66; --shadow: 0 0 40px -18px #5ef2c8;
+  --font-display: Chakra, system-ui, sans-serif; --font-body: Chakra, system-ui, sans-serif; --font-write: Hanken, system-ui, sans-serif; --track: 0; color-scheme: dark;
+}
+[data-theme='noir'] .cover { background: #000; color: #fff; --muted: #bbb; --accent: #fff; --on-accent: #000; }
+[data-theme='noir'] .art { filter: grayscale(1); }
+[data-theme='pixel'] .art { image-rendering: pixelated; }
+[data-theme='vintage'] .art { filter: sepia(0.5); }
+[data-theme='pixel'] :is(.btn, .sync-state) { border: 3px solid var(--ink); }

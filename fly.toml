@@ -1,0 +1,34 @@
+# Your app's name, which becomes its address: https://NAME.fly.dev
+app = "CHANGE-ME"
+# The city it runs in.
+primary_region = "lhr"
+
+[env]
+  PORT = "8080"
+  DATABASE = "/data/daybook.db"
+  PUBLIC_URL = "https://CHANGE-ME.fly.dev"
+
+# The permanent disk: reminder times and the server's own keys.
+[[mounts]]
+  source = "data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Always on, because it has to be awake to send reminders.
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/config"
+    interval = "60s"
+    timeout = "5s"
+    grace_period = "15s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
