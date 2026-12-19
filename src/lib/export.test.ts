@@ -20,3 +20,8 @@ it('writes the journal in date order, leaving out what was deleted', () => {
   for (const s of ['Joy 4, Fear 1', 'Pink Moon by Nick Drake', '[x] Call Grandma', '10:00–11:00 Market', '[ ] Read (2026), 40%']) expect(t).toContain(s)
   expect(t).not.toContain('Gone')
 })
+
+it('includes the feeling chosen on the pad', () => {
+  const t = journalAsText([rec('mood', '2026-12-19', { feel: { x: 3, y: 1, word: 'content' }, joy: 2 })])
+  expect(t).toContain('Feeling: Felt content, Joy 2')
+})

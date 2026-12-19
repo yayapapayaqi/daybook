@@ -19,8 +19,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit ?? fetch(e.request)))
 })
 self.addEventListener('push', (e) => {
-  e.waitUntil(self.registration.showNotification('Time to write', {
-    body: 'Take a few minutes for today.', tag: 'daily', icon: '/icon-192.png',
+  e.waitUntil(self.registration.showNotification('Tonight’s sleeve is empty', {
+    body: 'One song, one feeling, one line. About a minute.', tag: 'daily', icon: '/icon-192.png',
   }))
 })
 self.addEventListener('notificationclick', (e) => {

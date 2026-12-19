@@ -15,7 +15,7 @@ export function Mood({ date }: { date: string }) {
   }
   return (
     <section className="block">
-      <h2>Mood</h2>
+      <h2>Feelings in detail</h2>
       {EMOTIONS.map((e) => {
         const value = rec?.data[e] ?? 0
         return (

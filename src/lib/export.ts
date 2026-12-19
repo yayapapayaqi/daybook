@@ -13,14 +13,14 @@ export function journalAsText(recs: LocalRec[]) {
   for (const d of [...new Set(kept.flatMap((r) => r.date ?? []))].sort()) {
     const text = of('note', d)[0]?.text.trim()
     const mood = of('mood', d)[0]
-    const felt = EMOTIONS.filter((e) => mood?.[e]).map((e) => `${capital(e)} ${mood![e]}`).join(', ')
+    const felt = [mood?.feel && `Felt ${mood.feel.word}`, ...EMOTIONS.filter((e) => mood?.[e]).map((e) => `${capital(e)} ${mood![e]}`)].filter(Boolean).join(', ')
     const song = of('song', d)[0]
     const events = of('event', d).sort((a, b) => (a.start ?? '').localeCompare(b.start ?? ''))
     const todos = of('todo', d).sort((a, b) => a.at - b.at)
     if (!text && !felt && !song && !events.length && !todos.length) continue
     out.push(`## ${fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`)
     if (text) out.push(text)
-    if (felt) out.push(`Mood: ${felt}`)
+    if (felt) out.push(`Feeling: ${felt}`)
     if (song) out.push(`Song: ${song.title}${song.artist ? ` by ${song.artist}` : ''}`)
     if (events.length) out.push(events.map((e) => `- ${e.start ? `${e.start}${e.end ? `–${e.end}` : ''}` : 'All day'} ${e.title}`).join('\n'))
     if (todos.length) out.push(todos.map((t) => `- ${box(t.done)} ${t.text}`).join('\n'))

@@ -1,5 +1,7 @@
-import { EMOTIONS, type DataByKind, type Emotion, type LocalRec } from '../../shared/types.ts'
+import { EMOTIONS, type DataByKind, type Emotion, type Feel, type LocalRec } from '../../shared/types.ts'
 import { addDays } from './dates.ts'
+import { feelColour } from './feel.ts'
+import { daysBetween } from './recap.ts'
 import { countWords } from './words.ts'
 
 export type MoodAverages = Record<Emotion, number | null>
@@ -20,6 +22,7 @@ export function buildReview(recs: LocalRec[], year: number) {
   const wordsByDay: Record<string, number> = {}
   const wordsByMonth = Array<number>(12).fill(0)
   const moodByDay: Record<string, DataByKind['mood']> = {}
+  const feels: Feel[] = []
   const songs = new Map<string, TopSong>()
   const artists = new Map<string, { artist: string; count: number }>()
   let todosDone = 0
@@ -29,7 +32,9 @@ export function buildReview(recs: LocalRec[], year: number) {
       const n = countWords((r.data as DataByKind['note']).text)
       if (n) { wordsByDay[r.date!] = n; wordsByMonth[Number(r.date!.slice(5, 7)) - 1] += n }
     } else if (r.kind === 'mood') {
-      if (Object.keys(r.data).length) moodByDay[r.date!] = r.data as DataByKind['mood']
+      const { feel, ...rated } = r.data as DataByKind['mood']
+      if (Object.keys(rated).length) moodByDay[r.date!] = rated
+      if (feel) feels.push(feel)
     } else if (r.kind === 'song') {
       const s = r.data as DataByKind['song']
       const artist = s.artist.trim().toLowerCase()
@@ -57,9 +62,20 @@ export function buildReview(recs: LocalRec[], year: number) {
   const goalsDone = recs.filter((r) => !r.deleted && r.kind === 'goal' && (r.data as DataByKind['goal']).done
     && (r.data as DataByKind['goal']).periodKey.startsWith(y)).length
 
+  const feelWords = new Map<string, { word: string; count: number; colour: string }>()
+  for (const f of feels) {
+    const seen = feelWords.get(f.word)
+    if (seen) seen.count++
+    else feelWords.set(f.word, { word: f.word, count: 1, colour: feelColour(f) })
+  }
+  const calendar = daysBetween(mine, `${y}-01-01`, `${y}-12-31`)
+
   return {
     year,
-    empty: !days.length && !moods.length && !songs.size,
+    empty: !days.length && !moods.length && !songs.size && !feels.length,
+    calendar,
+    daysKept: calendar.filter((d) => d.remembered).length,
+    feelWords: [...feelWords.values()].sort((a, b) => b.count - a.count).slice(0, 8),
     daysWritten: days.length,
     words: days.reduce((a, d) => a + wordsByDay[d], 0),
     longest: longestDay ? { date: longestDay, words: wordsByDay[longestDay] } : null,

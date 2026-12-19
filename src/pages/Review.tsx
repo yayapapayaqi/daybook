@@ -7,6 +7,7 @@ import { Art } from '../components/Song.tsx'
 import { addDays, addMonths, fmt, today } from '../lib/dates.ts'
 import { db } from '../lib/db.ts'
 import { buildReview, type Review as Data } from '../lib/review.ts'
+import { RecapTabs } from './Recap.tsx'
 
 const num = (n: number) => n.toLocaleString()
 const plural = (n: number, one: string, many = one + 's') => `${num(n)} ${n === 1 ? one : many}`
@@ -19,18 +20,18 @@ export function Review({ year }: { year: number }) {
   if (!r) return null
   return (
     <div className="review">
-      <header className="cal-head">
-        <h1>Year in review</h1>
-        <div className="stepper year">
+      <header className="page-head">
+        <div className="stepper">
           <a className="icon-btn" href={`#/review/${year - 1}`} aria-label="Previous year"><Icon name="left" /></a>
-          <strong>{year}</strong>
+          <h1 aria-live="polite">{year}</h1>
           <a className="icon-btn" href={`#/review/${year + 1}`} aria-label="Next year"><Icon name="right" /></a>
         </div>
+        <RecapTabs span="year" date={String(year) === today().slice(0, 4) ? today() : `${year}-12-31`} />
       </header>
       {r.empty ? (
         <div className="empty">
-          <p>There's nothing from {year} yet. Once you've written, rated your mood or chosen a song, your year appears here.</p>
-          <a className="btn" href={`#/day/${today()}`}>Write today</a>
+          <p>Nothing kept in {year} yet. Every song, feeling and line you keep shows up here as your year's story.</p>
+          <a className="btn" href={`#/day/${today()}`}>Keep tonight</a>
         </div>
       ) : <Deck r={r} />}
     </div>
@@ -43,6 +44,8 @@ function Deck({ r }: { r: Data }) {
   const rated = EMOTIONS.some((e) => r.moodYear[e] !== null)
   const cards = [
     <Cover key="cover" r={r} />,
+    r.daysKept > 0 && <YearMosaic key="mosaic" r={r} />,
+    r.feelWords.length > 0 && <Feelings key="feelings" r={r} />,
     r.words > 0 && <Words key="words" r={r} />,
     r.topSongs.length > 0 && <Songs key="songs" r={r} />,
     rated && <MoodYear key="year" r={r} />,
@@ -89,7 +92,50 @@ function Cover({ r }: { r: Data }) {
     <article className="card cover">
       <p>Your year{soFar && ', so far'}</p>
       <div className="giant">{r.year}</div>
-      <p className="lead">{r.daysWritten ? `You sat down to write on ${plural(r.daysWritten, 'day')}.` : 'Here is what you kept.'}</p>
+      <p className="lead">{r.daysKept ? `You kept ${plural(r.daysKept, 'day')}${r.topSongs.length ? `, each with its own soundtrack` : ''}.` : 'Here is what you kept.'}</p>
+    </article>
+  )
+}
+
+function YearMosaic({ r }: { r: Data }) {
+  const now = today()
+  // Start at the first month with anything in it, so a year begun in November isn't ten empty months.
+  const firstMonth = Number(r.calendar.find((d) => d.remembered)!.date.slice(5, 7)) - 1
+  return (
+    <article className="card">
+      <h2>Your year in colour</h2>
+      <p className="lead">Each square is a day, in the colour of its song or of how it felt.</p>
+      <div className="year-mosaic small" aria-hidden="true">
+        {Array.from({ length: 12 - firstMonth }, (_, i) => {
+          const m = i + firstMonth
+          const mine = r.calendar.filter((d) => Number(d.date.slice(5, 7)) === m + 1)
+          const offset = (new Date(r.year, m, 1).getDay() + 6) % 7
+          return (
+            <span key={m} className="year-month">
+              <span>{monthName(r.year, m, 'short')}</span>
+              <span className="pixels7">
+                {Array.from({ length: offset }, (_, i) => <i key={`o${i}`} className="pad" />)}
+                {mine.map((d) => <i key={d.date} className={d.date > now ? 'future' : d.remembered ? '' : 'missed'} style={d.colour ? { background: d.colour } : undefined} />)}
+              </span>
+            </span>
+          )
+        })}
+      </div>
+      <a className="link" href={`#/mosaic/${r.year}`}>Open the full mosaic</a>
+    </article>
+  )
+}
+
+function Feelings({ r }: { r: Data }) {
+  const [first] = r.feelWords
+  return (
+    <article className="card">
+      <h2>How the year felt</h2>
+      <div className="giant feel-giant" style={{ color: first.colour }}>{first.word}</div>
+      <p className="lead">Your most common feeling, on {plural(first.count, 'day')}.</p>
+      <ul className="plain chips">
+        {r.feelWords.slice(1).map((f) => <li key={f.word} style={{ '--c': f.colour } as React.CSSProperties}><span>{f.word}</span><b>×{f.count}</b></li>)}
+      </ul>
     </article>
   )
 }
@@ -136,7 +182,7 @@ function MoodYear({ r }: { r: Data }) {
   const lead = rated.filter((e) => r.moodYear[e] === best)
   return (
     <article className="card">
-      <h2>How the year felt</h2>
+      <h2>Feelings in detail</h2>
       <p className="lead">{lead.length === 1 ? `${EMOTION_NAMES[lead[0]]} was your strongest feeling, at ${best.toFixed(1)} out of 5 on average.` : 'No single feeling stood above the rest.'}</p>
       <div className="bars">
         {EMOTIONS.map((e) => (
@@ -218,7 +264,7 @@ function Closing({ r }: { r: Data }) {
     <article className="card cover">
       <h2>{facts.length ? 'And along the way' : `That was ${r.year}`}</h2>
       {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-      <a className="btn" href={`#/day/${today()}`}>Write today's page</a>
+      <a className="btn" href={`#/day/${today()}`}>Keep tonight</a>
     </article>
   )
 }
