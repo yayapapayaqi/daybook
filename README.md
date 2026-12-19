@@ -2,6 +2,42 @@
 
 **Your year, one song at a time.** Each night, keep one song, one feeling and one line. It takes about a minute. Your days fill a mosaic in the colours of their songs, and every week, month and year turns into a recap you can share.
 
+**Coming from the first draft?** [CHANGES.md](CHANGES.md) explains what changed and where the new code is.
+
+## Try it on a Mac
+
+**Easiest:** open Terminal (press ⌘ Space and type *Terminal*), paste this line and press Enter:
+
+```bash
+cd ~ && (test -d daybook-app || git clone https://github.com/yayapapayaqi/daybook.git daybook-app) && cd daybook-app && git pull && open "Start Daybook.command"
+```
+
+It downloads Daybook into a folder called `daybook-app` in your home folder and starts it. Your browser opens at **http://localhost:8787**. Leave the Terminal window it opens running while you use Daybook, and close that window to stop it.
+
+**Next time:** open the `daybook-app` folder in Finder and double-click **Start Daybook.command**.
+
+You need [Node.js](https://nodejs.org) 24 or later. The start file tells you if it's missing or too old.
+
+### On Windows or Linux
+
+Download the code (**Code → Download ZIP** on GitHub, then unzip it), open a terminal in that folder and run:
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+Then open http://localhost:8787.
+
+### On your phone
+
+With Daybook running on your computer and your phone on the same Wi-Fi, find the computer's address (on a Mac, run `ipconfig getifaddr en0`) and open `http://THAT-ADDRESS:8787` on the phone. This is enough to try it. Installing to the Home Screen, offline use and reminders need HTTPS, so they only work once it's online (see [Put it online](#put-it-online)).
+
+Everything works on one computer except Google sign-in and connecting Spotify, which need your own keys (below).
+
+## What it does
+
 - **Tonight:** a three-step check-in. Search a song or paste a link, tap how the day felt on a five-by-five feelings pad, and write a line (or open a full page if there's more to say).
 - **The sleeve:** each day is drawn as a record sleeve, coloured by its album art.
 - **Mosaic:** every day as a square, by month or by year.
@@ -11,21 +47,21 @@
 
 It runs in the browser, works offline and can be installed like an app. This is an early prototype. No keys or accounts come with it: to use Google sign-in or Spotify, you register your own copy.
 
-## Run it on your computer
+## What's where
 
-You need [Node.js](https://nodejs.org) 24 or later.
-
-1. Download the code: click **Code → Download ZIP** on GitHub and unzip it, or clone the repository.
-2. Open a terminal in that folder and run:
-
-   ```bash
-   npm install
-   npm run build
-   npm start
-   ```
-3. Open http://localhost:8787.
-
-That's all you need to try it. Everything works on this one computer except Google sign-in and connecting a Spotify account.
+| Folder or file | What's in it |
+|---|---|
+| `Start Daybook.command` | Double-click to start Daybook on a Mac |
+| `CHANGES.md` | What changed from the first draft |
+| `src/pages/` | One file per screen: `Today.tsx` (Tonight), `Mosaic.tsx`, `Recap.tsx` and `Review.tsx` (Recaps), `Settings.tsx`, plus `Calendar.tsx` and `Goals.tsx` for Classic mode |
+| `src/components/` | Pieces used on those screens, such as the song picker, feelings pad and sleeve |
+| `src/lib/` | The logic behind them: saving, sync, recaps, colours, prompts. The `*.test.ts` files are the tests |
+| `src/styles/` | Colours, fonts and layout |
+| `server/` | The small server for Google sign-in, song search and reminders. It never stores journals |
+| `shared/types.ts` | The shape of a journal entry, used by both the app and the server |
+| `public/` | Icons, the app manifest and the privacy page |
+| `.env.example` | Template for your own Google and Spotify keys |
+| `Dockerfile`, `fly.toml` | For putting it online |
 
 ## Turn on Google sign-in (optional)
 
